@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cambridge Advanced Exam Practice 1. – Speaking: Part 3–4</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="min-h-screen p-6 bg-white text-black">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      // --- FULL TOPICS LIST -----------------------------------------------------
+      const topics = [
+        {
+          id: 1,
+          title: "Ways to Improve Physical Health",
+          prompts: [
+            "Joining a gym",
+            "Playing team sports",
+            "Eating a balanced diet",
+            "Cycling to work",
+            "Hiring a personal trainer",
+            "Doing home workouts"
+          ],
+          extra:
+            "Which of these approaches is most effective for people with busy lifestyles?",
+          followUps: [
+            "Why do many people struggle to maintain healthy habits over time?",
+            "Should governments take a more active role in promoting physical fitness?",
+            "How much influence do social trends have on people’s health choices?",
+            "Do you think technology has made it easier or harder to stay healthy?"
+          ]
+        },
+        {
+          id: 2,
+          title: "How to Reduce Stress in Daily Life",
+          prompts: [
+            "Meditation",
+            "Spending time in nature",
+            "Talking to friends",
+            "Time-management apps",
+            "Taking regular breaks",
+            "Listening to music"
+          ],
+          extra: "Which option would benefit students the most?",
+          followUps: [
+            "Why do some people cope with stress better than others?",
+            "Should stress-management skills be taught in schools?",
+            "Has modern technology increased or reduced daily stress?",
+            "How important is social support when dealing with stress?"
+          ]
+        },
+        {
+          id: 3,
+          title: "Improving Public Transport in Big Cities",
+          prompts: [
+            "Building new metro lines",
+            "Reducing ticket prices",
+            "Introducing bike-sharing",
+            "Increasing bus frequency",
+            "Creating car-free zones",
+            "Offering night buses"
+          ],
+          extra: "Which measure would have the biggest long-term impact?",
+          followUps: [
+            "Why do many people still prefer using cars despite good public transport?",
+            "Should public transport be free in major cities?",
+            "How could governments encourage people to switch to eco-friendly transport?",
+            "Do you think transport systems will become fully automated in the future?"
+          ]
+        },
+        {
+          id: 4,
+          title: "Ways to Encourage People to Read More",
+          prompts: [
+            "Free libraries",
+            "Book clubs",
+            "Online reading platforms",
+            "School programmes",
+            "Author visits",
+            "Discounted books"
+          ],
+          extra: "Which option is likely to attract young adults?",
+          followUps: [
+            "How can parents help children develop strong reading habits?",
+            "Has digital media reduced people’s interest in reading?",
+            "Should schools allow students more choice in what they read?",
+            "How can local communities promote reading culture?"
+          ]
+        },
+        {
+          id: 5,
+          title: "Protecting the Environment",
+          prompts: [
+            "Recycling campaigns",
+            "Reducing packaging",
+            "Planting trees",
+            "Promoting public transport",
+            "Renewable energy",
+            "School education programmes"
+          ],
+          extra:
+            "Which initiative would be easiest for the government to implement quickly?",
+          followUps: [
+            "Why do some people ignore environmental problems?",
+            "Should companies be forced to reduce their ecological footprint?",
+            "How effective are individual actions compared to government policies?",
+            "What role does education play in building environmental awareness?"
+          ]
+        },
+        {
+          id: 6,
+          title: "Improving Work–Life Balance",
+          prompts: [
+            "Flexible working hours",
+            "Working from home",
+            "Longer paid holidays",
+            "Mental-health support",
+            "Job-sharing",
+            "Limiting overtime"
+          ],
+          extra: "Which option would companies be most willing to adopt?",
+          followUps: [
+            "Are younger generations more focused on work–life balance than older ones?",
+            "How has remote working changed people’s expectations at work?",
+            "Should employers be responsible for their employees’ well-being?",
+            "Is it realistic to expect a perfect work–life balance?"
+          ]
+        },
+        {
+          id: 7,
+          title: "Preparing for Natural Disasters",
+          prompts: [
+            "Emergency drills",
+            "Public awareness campaigns",
+            "Stricter building regulations",
+            "Better forecasting systems",
+            "Community volunteers",
+            "Emergency supply kits"
+          ],
+          extra: "Which measure would save the most lives?",
+          followUps: [
+            "Why do some people ignore warnings about natural disasters?",
+            "Should countries invest more in prevention or recovery?",
+            "How can international cooperation improve disaster preparation?",
+            "How do cultural attitudes influence people’s response to emergencies?"
+          ]
+        },
+        {
+          id: 8,
+          title: "Encouraging Cultural Exchange",
+          prompts: [
+            "School exchange programmes",
+            "International festivals",
+            "Online language exchanges",
+            "Hosting foreign students",
+            "Travel grants",
+            "Cultural workshops"
+          ],
+          extra: "Which option offers the greatest long-term benefits?",
+          followUps: [
+            "How can cultural exchange reduce prejudice?",
+            "Has globalisation made cultural exchange easier or harder?",
+            "What challenges might people face when engaging with different cultures?",
+            "Should cultural exchange programmes be compulsory for students?"
+          ]
+        },
+        {
+          id: 9,
+          title: "Ways to Improve Sleep Quality",
+          prompts: [
+            "Reducing screen time",
+            "Regular sleep schedule",
+            "Comfortable bedroom environment",
+            "Avoiding caffeine",
+            "Relaxation exercises",
+            "Limiting naps"
+          ],
+          extra: "Which is the easiest habit for most people to adopt?",
+          followUps: [
+            "Why has poor sleep become such a common issue today?",
+            "Should employers consider sleep quality when scheduling work hours?",
+            "How much do lifestyle choices influence sleep?",
+            "Has technology helped or harmed people’s sleeping habits?"
+          ]
+        },
+        {
+          id: 10,
+          title: "Making Cities More Attractive for Tourists",
+          prompts: [
+            "Free walking tours",
+            "Street markets",
+            "Renovating historic sites",
+            "Tourist information centres",
+            "Local food festivals",
+            "Improved signage"
+          ],
+          extra: "Which would attract visitors during the off-season?",
+          followUps: [
+            "Should cities focus on cultural tourism or entertainment tourism?",
+            "How can cities prevent overcrowding caused by mass tourism?",
+            "Should local residents be involved in decisions about tourism?",
+            "How will technology shape the future tourist experience?"
+          ]
+        },
+        {
+          id: 11,
+          title: "Helping People Save Money",
+          prompts: [
+            "Budgeting apps",
+            "Financial-literacy classes",
+            "Cashback programmes",
+            "Buying second-hand items",
+            "Meal planning",
+            "Public transport discounts"
+          ],
+          extra: "Which option would be most helpful to families?",
+          followUps: [
+            "Why do some people find it difficult to manage their finances?",
+            "Should schools teach financial management as a compulsory subject?",
+            "Has digital banking made saving easier or more complicated?",
+            "How can governments help low-income households save money?"
+          ]
+        },
+        {
+          id: 12,
+          title: "Reducing Air Pollution",
+          prompts: [
+            "More electric vehicles",
+            "Car-free days",
+            "Green spaces",
+            "Industrial regulations",
+            "Cycling lanes",
+            "Incentives for public transport"
+          ],
+          extra: "Which measure would show results the fastest?",
+          followUps: [
+            "Should polluting industries pay higher taxes?",
+            "What can individuals realistically do to reduce air pollution?",
+            "How can cities balance economic growth with environmental protection?",
+            "Do you think air quality will significantly improve in the next 20 years?"
+          ]
+        },
+        {
+          id: 13,
+          title: "Improving School Education",
+          prompts: [
+            "Smaller class sizes",
+            "More creative subjects",
+            "Practical life-skills lessons",
+            "Digital textbooks",
+            "More sports",
+            "Teacher training programmes"
+          ],
+          extra: "Which would most improve student motivation?",
+          followUps: [
+            "Should all subjects be given equal importance in school?",
+            "How can schools prepare students for future job markets?",
+            "Do exams accurately measure students’ abilities?",
+            "How important is teacher motivation for student success?"
+          ]
+        },
+        {
+          id: 14,
+          title: "Staying Safe Online",
+          prompts: [
+            "Strong passwords",
+            "Privacy awareness in schools",
+            "Two-factor authentication",
+            "Cybersecurity software",
+            "Limiting personal information",
+            "Reporting suspicious content"
+          ],
+          extra: "Which measure is the most reliable?",
+          followUps: [
+            "Why do people still ignore online safety advice?",
+            "Should online safety be compulsory in school curricula?",
+            "How responsible are tech companies for protecting users?",
+            "Will online privacy become harder to maintain in the future?"
+          ]
+        },
+        {
+          id: 15,
+          title: "Making Commuting More Enjoyable",
+          prompts: [
+            "Free Wi-Fi",
+            "Comfortable seating",
+            "Quiet carriages",
+            "On-board entertainment",
+            "Flexible work hours",
+            "Carpooling schemes"
+          ],
+          extra: "Which would be cheapest to introduce?",
+          followUps: [
+            "How does commuting affect people’s productivity and mood?",
+            "Should companies offer flexible working hours to ease commuting pressure?",
+            "How could transport providers improve comfort for passengers?",
+            "Will commuting become less common as remote work increases?"
+          ]
+        }
+      ];
+
+      // --- USEFUL FUNCTIONS ------------------------------------------------------
+      const functionsMap = {
+        "Starting the Discussion": [
+          "Shall we begin by looking at…?",
+          "Maybe we could start with…",
+          "How about we talk about… first?",
+          "Why don’t we begin by considering…?",
+          "Shall we focus on this point initially?",
+          "To get things moving, perhaps we should look at…",
+          "Let’s kick off by discussing…",
+          "Could we start by exploring…?"
+        ],
+        "Developing Ideas": [
+          "Another point to consider is…",
+          "Building on what you said…",
+          "A related idea would be…",
+          "We could also mention that…",
+          "It’s also worth pointing out that…",
+          "This connects to the idea that…",
+          "Something else we shouldn’t overlook is…",
+          "In addition to that, we might think about…"
+        ],
+        "Comparing Options": [
+          "This option seems more effective because…",
+          "Compared to the others, this one…",
+          "One major difference is…",
+          "This stands out more than the others since…",
+          "A key advantage over the rest is…",
+          "However, this option falls short when…",
+          "In comparison, this approach tends to…",
+          "Relative to the others, this seems to…"
+        ],
+        "Giving Balanced Views": [
+          "On the one hand…, but on the other hand…",
+          "There are advantages and disadvantages to this…",
+          "It really depends on…",
+          "While it’s true that…, it’s also important to note that…",
+          "Although this can be beneficial, it may also…",
+          "We should weigh both sides carefully because…",
+          "Even though this option has strengths, the weaknesses include…",
+          "It’s a mixed issue since…"
+        ],
+        "Summarising & Deciding": [
+          "So, it sounds like we both agree that…",
+          "Shall we go with this option then?",
+          "To sum up, the strongest idea seems to be…",
+          "Overall, it appears that… is the best choice.",
+          "We’ve considered several ideas, but this one stands out because…",
+          "In conclusion, we might say that…",
+          "Shall we finalise our decision on…?",
+          "It seems reasonable to choose… based on what we’ve discussed."
+        ]
+      };
+
+      // --- EXAMPLE GENERATOR ----------------------------------------------------
+      function generateExample(func, topic) {
+        if (!func || !topic) {
+          return "Select a topic and a function to generate an example.";
+        }
+
+        const expr = functionsMap[func][0];
+        const prompt =
+          topic.prompts[Math.floor(Math.random() * topic.prompts.length)];
+
+        return `${expr.replace(/\.\.\.?/, "")} ${prompt.toLowerCase()} in terms of ${topic.title.toLowerCase()}.`;
+      }
+
+      // --- MAIN APP --------------------------------------------------------------
+      function CAESpeakingApp() {
+        const [selectedTopic, setSelectedTopic] = useState(null);
+        const [selectedFunction, setSelectedFunction] = useState(null);
+        const [example, setExample] = useState("");
+
+        const handleGenerate = () => {
+          setExample(generateExample(selectedFunction, selectedTopic));
+        };
+
+        return (
+          <div className="max-w-6xl mx-auto">
+            <h1 className="text-3xl font-bold mb-3 text-center">
+              Cambridge Advanced Exam Practice – Speaking: Part 3–4
+            </h1>
+
+            <p className="text-center text-base mb-4 bg-purple-50 p-3 rounded-lg">
+              <strong>Instructions:</strong> Choose a topic from the list on the left.
+              Discuss it with your partner using the prompts, the extra question, and
+              the follow-up questions. Use the Useful Functions panel on the right to
+              structure, extend, and enrich your discussion. Click any function to
+              reveal helpful expressions, and generate a contextual example to see how
+              the expression can be used naturally in conversation.
+            </p>
+
+            <div className="grid grid-cols-3 gap-3">
+              {/* LEFT PANEL — Topics */}
+              <div className="col-span-1 bg-pink-100 p-3 rounded-xl shadow-sm">
+                <h2 className="text-xl font-bold mb-2">Topics</h2>
+                <div className="space-y-1.5">
+                  {topics.map((t) => (
+                    <button
+                      key={t.id}
+                      className="w-full text-left p-2 bg-pink-50 rounded-lg hover:bg-pink-200"
+                      onClick={() => setSelectedTopic(t)}
+                    >
+                      {t.id}. {t.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* MIDDLE PANEL — Prompts */}
+              <div className="col-span-1 bg-green-100 p-3 rounded-xl shadow-sm">
+                <h2 className="text-xl font-bold mb-2">Prompts &amp; Questions</h2>
+                {selectedTopic ? (
+                  <div className="space-y-2 bg-green-50 p-2 rounded-lg">
+                    <h3 className="font-semibold">Prompts</h3>
+                    <ul className="list-disc ml-4">
+                      {selectedTopic.prompts.map((p, i) => (
+                        <li key={i}>{p}</li>
+                      ))}
+                    </ul>
+                    <h3 className="font-semibold">Extra Question</h3>
+                    <p>{selectedTopic.extra}</p>
+                    <h3 className="font-semibold">Follow-Up Questions</h3>
+                    <ul className="list-disc ml-4">
+                      {selectedTopic.followUps.map((q, i) => (
+                        <li key={i}>{q}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <p>Select a topic to see details.</p>
+                )}
+              </div>
+
+              {/* RIGHT PANEL — Useful Functions */}
+              <div className="col-span-1 bg-blue-100 p-3 rounded-xl shadow-sm flex flex-col">
+                <h2 className="text-xl font-bold mb-2">Useful Functions</h2>
+
+                {/* SCROLLABLE FUNCTION LIST (exactly like your code) */}
+                <div
+                  className="overflow-y-auto pr-1 space-y-1.5"
+                  style={{ maxHeight: "300px" }}
+                >
+                  {Object.keys(functionsMap).map((f) => (
+                    <button
+                      key={f}
+                      className="w-full text-left p-2 bg-blue-50 rounded-lg hover:bg-blue-200"
+                      onClick={() => setSelectedFunction(f)}
+                    >
+                      {f}
+                    </button>
+                  ))}
+                </div>
+
+                {/* EXPRESSIONS LIST (scrollable) */}
+                {selectedFunction && (
+                  <div
+                    className="mt-2 bg-yellow-50 p-2 rounded-lg overflow-y-auto"
+                    style={{ maxHeight: "200px" }}
+                  >
+                    <h3 className="font-semibold">
+                      Expressions for: {selectedFunction}
+                    </h3>
+                    <ul className="list-disc ml-4">
+                      {functionsMap[selectedFunction].map((expr, i) => (
+                        <li key={i}>{expr}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* EXAMPLE GENERATOR UNDER EXPRESSIONS */}
+                {selectedFunction && (
+                  <div className="mt-3 bg-purple-100 p-3 rounded-xl shadow-sm">
+                    <h2 className="text-lg font-bold mb-2">Contextual Example</h2>
+                    <button
+                      onClick={handleGenerate}
+                      className="mb-2 p-2 bg-purple-300 rounded-lg hover:bg-purple-400"
+                    >
+                      Generate Example
+                    </button>
+                    <div className="bg-purple-50 p-2 rounded-lg min-h-[120px]">
+                      <em>
+                        {example ||
+                          "Select a topic and a function, then click 'Generate Example'."}
+                      </em>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<CAESpeakingApp />, document.getElementById("root"));
+    </script>
+  </body>
+</html>
